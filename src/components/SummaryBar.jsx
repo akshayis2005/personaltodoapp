@@ -8,7 +8,7 @@ export default function SummaryBar() {
   const stats = useSelector(selectStats)
 
   return (
-    <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/80 px-6 py-3.5 text-sm text-slate-500 sm:px-8">
+    <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/80 px-8 py-4 text-sm text-slate-500 sm:px-10">
       <div>
         <strong className="text-slate-800">{stats.pending}</strong> to do ·{' '}
         <strong className="text-emerald-700">{stats.done} done</strong> ·{' '}

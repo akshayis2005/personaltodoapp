@@ -32,10 +32,11 @@ export default function TodoForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-3 border-b border-slate-200 px-6 py-6 sm:px-8"
+      className="flex flex-col gap-3 border-b border-slate-200 px-8 py-6 sm:px-10"
     >
       <div className="flex flex-wrap gap-2.5">
         <input
+          id="task-title-input"
           className={`${inputClass} min-w-[200px] flex-1 py-3 text-base`}
           type="text"
           value={title}

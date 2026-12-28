@@ -37,7 +37,7 @@ export default function FilterBar() {
   return (
     <section
       aria-label="Filter tasks"
-      className="flex flex-col gap-3 border-b border-slate-200 bg-slate-50/80 px-6 py-4 sm:px-8"
+      className="flex flex-col gap-3 border-b border-slate-200 bg-slate-50/80 px-8 py-4 sm:px-10"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex rounded-xl bg-slate-200/80 p-1" role="tablist" aria-label="Task status">
@@ -59,7 +59,7 @@ export default function FilterBar() {
           ))}
         </div>
         <input
-          className={`${inputClass} w-full max-w-[240px] py-2`}
+          className={`${inputClass} w-full max-w-[320px] py-2`}
           type="search"
           value={filters.query}
           onChange={(event) => dispatch(setQuery(event.target.value))}

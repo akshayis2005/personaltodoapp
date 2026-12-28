@@ -12,6 +12,7 @@ import {
 import { setTodoStatus } from '../store/todosSlice'
 import { dateLabel, formatLongDate, todayISO } from '../utils/date'
 import { btnGhost, chipOff, chipOn } from '../ui'
+import HeroBackdrop from '../components/HeroBackdrop'
 
 const EMPTY_TODOS = []
 
@@ -50,7 +51,7 @@ function FlowTaskRow({ todo, onSelect }) {
               : 'bg-slate-300'
         }`}
       />
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
             <p className="font-semibold break-words text-slate-800">{todo.title}</p>
@@ -112,8 +113,9 @@ export default function FlowchartPage() {
 
   return (
     <div className="divide-y divide-slate-200">
-      <section className="bg-gradient-to-br from-indigo-600 via-indigo-700 to-indigo-900 px-6 py-7 text-white sm:px-8">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      <section className="hero-surface relative overflow-hidden bg-[linear-gradient(120deg,#4338ca_0%,#4f46e5_35%,#1d4ed8_65%,#312e81_100%)] px-8 py-8 text-white sm:px-10">
+        <HeroBackdrop />
+        <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-indigo-200">Daily flow</p>
             <h1 className="mt-1 text-3xl font-bold tracking-tight">Flowchart</h1>
@@ -125,7 +127,7 @@ export default function FlowchartPage() {
             View history →
           </Link>
         </div>
-        <div className="mt-5 flex flex-wrap items-center gap-3">
+        <div className="relative z-10 mt-5 flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-indigo-200">
             Day
             <select
@@ -152,7 +154,7 @@ export default function FlowchartPage() {
         </div>
       </section>
 
-      <section className="px-6 py-6 sm:px-8">
+      <section className="px-8 py-7 sm:px-10">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-lg font-bold text-slate-800">{formatLongDate(selectedDate)}</h2>
@@ -167,11 +169,11 @@ export default function FlowchartPage() {
           </span>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 sm:p-5">
-          <FlowOverview date={selectedDate} summary={summary} />
+          <FlowOverview key={selectedDate} date={selectedDate} summary={summary} />
         </div>
       </section>
 
-      <section className="px-6 py-6 sm:px-8">
+      <section className="px-8 py-7 sm:px-10">
         <h2 className="mb-4 text-base font-bold text-slate-800">Task paths ({todos.length})</h2>
         {todos.length === 0 ? (
           <p className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
@@ -186,7 +188,7 @@ export default function FlowchartPage() {
         )}
       </section>
 
-      <section className="bg-slate-50/80 px-6 py-6 sm:px-8">
+      <section className="bg-slate-50/80 px-8 py-7 sm:px-10">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">Previous day snapshot</p>
@@ -205,7 +207,11 @@ export default function FlowchartPage() {
         {lastCompleted ? (
           <div className="space-y-4">
             <div className="rounded-2xl border border-slate-200 bg-white p-3 sm:p-5">
-              <FlowOverview date={lastCompleted.date} summary={lastCompleted} />
+              <FlowOverview
+                key={lastCompleted.date}
+                date={lastCompleted.date}
+                summary={lastCompleted}
+              />
             </div>
             <div className="grid gap-2 sm:grid-cols-2">
               {lastCompletedTodos.map((todo) => (

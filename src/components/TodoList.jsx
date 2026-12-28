@@ -7,7 +7,7 @@ export default function TodoList() {
 
   if (todos.length === 0) {
     return (
-      <div className="px-6 py-16 text-center">
+      <div className="px-8 py-16 text-center sm:px-10">
         <p className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-xl font-bold text-indigo-600">
           ✓
         </p>

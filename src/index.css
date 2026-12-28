@@ -1,1 +1,143 @@
 @import "tailwindcss";
+
+@keyframes hero-gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes hero-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0) rotate(3deg);
+  }
+}
+
+@keyframes hero-float-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(3deg);
+  }
+  50% {
+    transform: translate3d(0, 14px, 0) rotate(-3deg);
+  }
+}
+
+@keyframes hero-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -20px, 0) scale(1.12);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes chart-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.chart-pop {
+  animation: chart-pop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-surface {
+  background-size: 220% 220%;
+  animation: hero-gradient 14s ease-in-out infinite;
+}
+
+.hero-orb {
+  animation: hero-drift 16s ease-in-out infinite;
+}
+
+.hero-orb-delayed {
+  animation: hero-drift 20s ease-in-out -6s infinite reverse;
+}
+
+.hero-float {
+  animation: hero-float 6.5s ease-in-out infinite;
+}
+
+.hero-float-delayed {
+  animation: hero-float-reverse 8s ease-in-out -2s infinite;
+}
+
+.hero-rise {
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-rise-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.hero-rise-delay-2 {
+  animation-delay: 0.2s;
+}
+
+.hero-rise-delay-3 {
+  animation-delay: 0.3s;
+}
+
+.hero-pulse {
+  animation: hero-pulse 3s ease-in-out infinite;
+}
+
+.hero-progress {
+  transform-origin: left;
+  animation: hero-progress 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-surface,
+  .hero-orb,
+  .hero-orb-delayed,
+  .hero-float,
+  .hero-float-delayed,
+  .hero-rise,
+  .hero-pulse,
+  .hero-progress,
+  .chart-pop {
+    animation: none;
+  }
+}

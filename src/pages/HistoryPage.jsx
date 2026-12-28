@@ -3,6 +3,7 @@ import { useSelector } from 'react-redux'
 import { selectDayHistory, selectLastCompletedDay } from '../store/selectors'
 import { formatLongDate, todayISO } from '../utils/date'
 import { btnGhost } from '../ui'
+import HeroBackdrop from '../components/HeroBackdrop'
 
 export default function HistoryPage() {
   const history = useSelector(selectDayHistory)
@@ -10,8 +11,9 @@ export default function HistoryPage() {
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-indigo-600 via-indigo-700 to-indigo-900 px-6 py-7 text-white sm:px-8">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      <section className="hero-surface relative overflow-hidden bg-[linear-gradient(120deg,#4338ca_0%,#4f46e5_35%,#1d4ed8_65%,#312e81_100%)] px-8 py-8 text-white sm:px-10">
+        <HeroBackdrop />
+        <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-indigo-200">Day by day</p>
             <h1 className="mt-1 text-3xl font-bold tracking-tight">History</h1>
@@ -25,7 +27,7 @@ export default function HistoryPage() {
         </div>
       </section>
 
-      <section className="px-6 py-6 sm:px-8">
+      <section className="px-8 py-7 sm:px-10">
         {history.length === 0 ? (
           <p className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">
             No days recorded yet. Add your first task on the Today page.
@@ -39,7 +41,7 @@ export default function HistoryPage() {
               return (
                 <li
                   key={day.date}
-                  className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300"
+                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-300"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>

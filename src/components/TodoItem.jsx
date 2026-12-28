@@ -36,7 +36,7 @@ export default function TodoItem({ todo }) {
 
   if (isEditing) {
     return (
-      <li className="px-4 py-3 sm:px-6">
+      <li className="px-6 py-4 sm:px-8">
         <form onSubmit={handleSave} className="flex flex-col gap-2.5 rounded-xl border border-indigo-200 bg-indigo-50/40 p-4">
           <input
             className={`${inputClass} w-full font-semibold`}
@@ -91,7 +91,7 @@ export default function TodoItem({ todo }) {
   }
 
   return (
-    <li className="group flex items-start gap-3 border-b border-slate-100 px-4 py-4 transition last:border-b-0 hover:bg-slate-50/80 sm:px-6">
+    <li className="group flex items-start gap-3 border-b border-slate-100 px-6 py-4 transition last:border-b-0 hover:bg-slate-50/80 sm:px-8">
       <label className="relative mt-0.5 h-5 w-5 shrink-0 cursor-pointer">
         <input
           type="checkbox"
